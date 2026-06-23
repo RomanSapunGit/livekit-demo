@@ -49,7 +49,13 @@ pip install -r requirements.txt
 
 ### 2. Configure API keys
 
-Create a `.env` file in the project root:
+Copy the example env file and fill in your values:
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env` in the project root:
 
 ```env
 LIVEKIT_URL=wss://your-project.livekit.cloud
