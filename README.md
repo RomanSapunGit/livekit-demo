@@ -37,7 +37,7 @@ The LLM then uses this information to decide how to respond based on its instruc
 
 - Python 3.9+
 - A LiveKit Cloud account (free tier is sufficient)
-- LiveKit Inference enabled on your project (covers Deepgram STT, Gemini LLM, ElevenLabs TTS — no separate provider keys needed)
+- API keys for Deepgram, ElevenLabs, and Google Gemini (all have free tiers)
 
 ## Setup
 
@@ -62,14 +62,16 @@ LIVEKIT_URL=wss://your-project.livekit.cloud
 LIVEKIT_API_KEY=your_api_key
 LIVEKIT_API_SECRET=your_api_secret
 GOOGLE_API_KEY=your_google_key
+DEEPGRAM_API_KEY=your_deepgram_key
+ELEVEN_API_KEY=your_elevenlabs_key
 ```
-
-> **Note:** Deepgram (STT) and ElevenLabs (TTS) are handled through **LiveKit Inference** — no separate API keys required for them. LiveKit manages the connection and billing on your behalf.
 
 #### Where to get each key:
 
 - **LiveKit** — [cloud.livekit.io](https://cloud.livekit.io) → create a free project → **Settings → Keys**
 - **Google Gemini** — [aistudio.google.com](https://aistudio.google.com) → Get API key (free tier available)
+- **Deepgram** — [console.deepgram.com](https://console.deepgram.com) → create a free account → **getAPI key**
+- **ElevenLabs** — [elevenlabs.io](https://elevenlabs.io) → create a free account → **Developer → API Key**
 
 ### 3. Run the agent
 

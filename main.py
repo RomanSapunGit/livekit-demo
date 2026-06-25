@@ -16,6 +16,7 @@ from livekit.agents import (
     ChatMessage,
     StopResponse,
 )
+from livekit.plugins import deepgram, elevenlabs
 
 load_dotenv()
 
@@ -37,7 +38,7 @@ INSTRUCTIONS = (
 
 class ConfidenceAwareAgent(Agent):
     def __init__(self):
-        self._last_confidence = 1.0
+        self._last_confidence = 0.0
         super().__init__(instructions=INSTRUCTIONS)
 
     async def stt_node(
@@ -68,12 +69,9 @@ class ConfidenceAwareAgent(Agent):
 async def entrypoint(ctx: JobContext):
     session = AgentSession(
         vad=inference.VAD(),
-        stt=inference.STT("deepgram/nova-3", language="multi"),
+        stt=deepgram.STT(model="nova-3", language="multi"),
         llm=inference.LLM("gemini-3-flash-preview"),
-        tts=inference.TTS(
-            "elevenlabs/eleven_turbo_v2_5",
-            voice="Xb7hH8MSUJpSbSDYk0k2",
-        ),
+        tts=elevenlabs.TTS(model="eleven_turbo_v2_5"),
     )
 
     agent = ConfidenceAwareAgent()
